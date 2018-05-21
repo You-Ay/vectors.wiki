@@ -5,8 +5,8 @@ This Wiki will show you code snippets illustrating the use of the various functi
 ## Compiling
 
 1. Download all files into a single directory. 
-2. If you use the GCC compiler, open the directory in a terminal (CMD in Windows).
-3. A simple `gcc *.c -lm` will create an executable.
+2. If you use the GCC compiler, open the directory in a terminal (CMD or PowerShell in Windows).
+3. A simple `gcc *.c -lm` will create an executable, in Windows, `gcc (.*\.c )*(.*\.c)` creates the executable a.exe.
 4. Launch this file from the terminal to get the output.
 5. Explanation: The compiler option `-lm` links the C math library (corresponding to the header `<math.h>`) where standard math functions like `sqrt` are defined.
 
