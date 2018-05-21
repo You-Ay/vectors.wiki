@@ -11,7 +11,7 @@ This Wiki will show you code snippets illustrating the use of the various functi
 5. Explanation: The compiler option `-lm` links the C math library (corresponding to the header `<math.h>`) where standard math functions like `sqrt` are defined.
 
 ### Note
-**If you run Windows, it can be practical to use an IDE **(instead of the steps 2-5 above), such as "Eclipse" and "Dev-C++" (but there are lots of other possibities, see also: https://en.wikipedia.org/wiki/Comparison_of_integrated_development_environments#C/C++ )
+**If you run Windows, it can be practical to use an IDE** (instead of the steps 2-5 above), such as "Eclipse" and "Dev-C++" (but there are lots of other possibities, see also: https://en.wikipedia.org/wiki/Comparison_of_integrated_development_environments#C/C++ )
 which allow you to compile and run the program through one single environment.
 However, if you choose to use a C/C++ compatible IDE, just make sure in the settings that the IDE doesn't consider the vectors program as a C++ code.
 
