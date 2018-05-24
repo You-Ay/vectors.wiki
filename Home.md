@@ -134,7 +134,7 @@ The file `plot.txt` will then store all plotting commands that we will later loa
 
 4. Don't forget to free the allocated memory:
 ```C
-collection_free(bunch)
+collection_free(bunch);
 ```
 
 5. Once the project has run, start gnuplot, and in the interactive terminal, type:
