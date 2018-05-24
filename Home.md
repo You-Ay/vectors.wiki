@@ -72,3 +72,75 @@ printf("Difference:    %s\n", vector_print(difference, 0));
 printf("Dot product:   %f\n", inner_product);
 printf("Cross product: %s\n", vector_print(outer_product, 0));
 ```
+
+## Visualizing objects
+
+For visualizing objects, you have to install [Gnuplot](http://www.gnuplot.info/), a free graphing utility. In the "vectors" program, the following steps are required:
+
+1. Create the objects you want to visualize. Use, e.g., the assign functions:
+```C
+// some vectors
+
+vector v = vector_assign(1.0, 2.0, 0.0);
+vector w = vector_assign(-3.0, 1.0, 1.5);
+
+// some ray
+	
+vector u_g = vector_assign(1, 0, 0);
+vector v_g = vector_assign(1, 1, 0);
+ray g = ray_assign(u_g, v_g);
+	
+// some plane 
+	
+vector a_E = vector_assign(0, 0, -1);
+vector u_E = vector_assign(1, 0, 0);
+vector v_E = vector_assign(0, 1, 0);
+plane E = plane_assign_parametric(a_E, u_E, v_E);
+
+// some spheres
+
+vector c_1 = vector_assign(0, 0, 0);
+double r_1 = 2;
+sphere S_1 = sphere_assign(c_1, r_1);
+
+vector c_2 = vector_assign(0, 0, 3);
+double r_2 = 1;
+sphere S_2 = sphere_assign(c_2, r_2);
+```
+
+2. Once the objects are there, we store them in a single `collection` data structure. Before we can fill that structure, we have to allocate memory for it (and free it eventually when it is no longer needed):
+```C
+collection *bunch = collection_alloc(2, 1, 1, 2);
+```
+This allocates memory for 2 vectors, 1 ray, 1 plane, and 2 spheres. We can proceed to filling it up with our objects:
+```C
+bunch->vectors[0] = v;
+bunch->vectors[1] = w;
+
+bunch->rays[0] = g;
+
+bunch->planes[0] = E;
+
+bunch->spheres[0] = S_1;
+bunch->spheres[1] = S_2;
+```
+Each part of our collection named `bunch` is an array, starting at zero.
+
+3. The collection is now ready for print:
+```C
+print_gnuplot("plot.txt", bunch, -6, 6, -6, 6, -2, 4);
+```
+The file `plot.txt` will then store all plotting commands that we will later load into Gnuplot. The various numbers define the ranges of the x, y, and z axes. Here, x goes from -6 to 6, as does y, z goes from -2 to 4. To get a realistic scaling, it's generally good to assign half the range for z as for the other coordinates.
+
+4. Don't forget to free the allocated memory:
+```C
+collection_free(bunch)
+```
+
+5. Once the project has run, start gnuplot, and in the interactive terminal, type:
+```
+gnuplot> load 'plot.txt'
+```
+
+6. Admire the visualization, it should look like this:
+![Gnuplot example](https://github.com/You-Ay/vectors/blob/master/images/gnuplot-example.png)
