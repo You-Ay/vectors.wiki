@@ -75,7 +75,7 @@ printf("Cross product: %s\n", vector_print(outer_product, 0));
 
 ## Visualizing objects
 
-For visualizing objects, you have to install [Gnuplot](http://www.gnuplot.info/), a free graphing utility. In the "vectors" program, the following steps are required:
+0. For visualizing objects, you have to install [Gnuplot](http://www.gnuplot.info/), a free graphing utility. In Linux, you will find it in your favourite package manager. For example, `sudo apt-get install gnuplot` will do the job in Debian-based distros. In the "vectors" program, the following steps are required:
 
 1. Create the objects you want to visualize. Use, e.g., the assign functions:
 ```C
