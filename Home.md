@@ -75,9 +75,11 @@ printf("Cross product: %s\n", vector_print(outer_product, 0));
 
 ## Visualizing objects
 
-0. For visualizing objects, you have to install [Gnuplot](http://www.gnuplot.info/), a free graphing utility. In Linux, you will find it in your favourite package manager. For example, `sudo apt-get install gnuplot` will do the job in Debian-based distros. In the "vectors" program, the following steps are required:
+0. For visualizing objects, make sure you have installed one of the two following free and cross platform graphing utilites:
+* [GeoGebra](https://www.geogebra.org), which is a practical and quite powerful tool for vector calculus and visualization.
+* [Gnuplot](http://www.gnuplot.info/). In Linux, you will find it in your favourite package manager. For example, `sudo apt-get install gnuplot` will do the job in Debian-based distros.
 
-1. Create the objects you want to visualize. Use, e.g., the assign functions:
+1. Suppose that you have created, in your "vectors" program, some objects that you would like to visualize:
 ```C
 // some vectors
 
@@ -108,39 +110,23 @@ double r_2 = 1;
 sphere S_2 = sphere_assign(c_2, r_2);
 ```
 
-2. Once the objects are there, we store them in a single `collection` data structure. Before we can fill that structure, we have to allocate memory for it (and free it eventually when it is no longer needed):
+2. Once the objects are there, we store them in a single `collection` data structure. We call the function `collection_assign` with a string specifying the objects we are passing, and then with just all the objects (in the order: vectors, rays, planes, spheres). The string "vvrpss" stands for "vector vector ray plane sphere sphere" and just specifies which objects we are passing. At the end of the program, we free the memory allocated for the `collection` instance.
 ```C
-collection *bunch = collection_alloc(2, 1, 1, 2);
+collection *bunch = collection_assign("vvrpss", v, w, g, E, S_1, S_2);
+
+// ...
+
+collection_free(bunch); // free memory after usage
 ```
-This allocates memory for 2 vectors, 1 ray, 1 plane, and 2 spheres. We can proceed to filling it up with our objects:
+
+3. The collection is now ready for print. You may use one of the following functions:
 ```C
-bunch->vectors[0] = v;
-bunch->vectors[1] = w;
-
-bunch->rays[0] = g;
-
-bunch->planes[0] = E;
-
-bunch->spheres[0] = S_1;
-bunch->spheres[1] = S_2;
+print_geogebra("geogebra.txt", bunch);
+print_gnuplot("gnuplot.txt", bunch, -6, 6, -6, 6, -2, 4);
 ```
-Each part of our collection named `bunch` is an array, starting at zero.
+* The plain text file `geogebra.txt` in this example will contain a GeoGebra command that you can directly copy and paste into the GeoGebra 3D input line.
+* The file `gnuplot.txt` will store all plotting commands that we will later load into Gnuplot. The various numbers define the ranges of the x, y, and z axes. Here, x goes from -6 to 6, as does y, z goes from -2 to 4. To get a realistic scaling, it's generally good to assign half the range for z as for the other coordinates. In the interactive Gnuplot input line, type: `gnuplot> load 'gnuplot.txt'`
 
-3. The collection is now ready for print:
-```C
-print_gnuplot("plot.txt", bunch, -6, 6, -6, 6, -2, 4);
-```
-The file `plot.txt` will then store all plotting commands that we will later load into Gnuplot. The various numbers define the ranges of the x, y, and z axes. Here, x goes from -6 to 6, as does y, z goes from -2 to 4. To get a realistic scaling, it's generally good to assign half the range for z as for the other coordinates.
-
-4. Don't forget to free the allocated memory:
-```C
-collection_free(bunch);
-```
-
-5. Once the project has run, start gnuplot, and in the interactive terminal, type:
-```
-gnuplot> load 'plot.txt'
-```
-
-6. Admire the visualization, it should look like this:
+4. The output should look like this for GeoGebra and for Gnuplot respectively:
+![GeoGebra example](https://github.com/You-Ay/vectors/blob/master/images/geogebra-example.png)
 ![Gnuplot example](https://github.com/You-Ay/vectors/blob/master/images/gnuplot-example.png)
