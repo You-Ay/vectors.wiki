@@ -73,6 +73,76 @@ printf("Dot product:   %f\n", inner_product);
 printf("Cross product: %s\n", vector_print(outer_product, 0));
 ```
 
+## Create and print rays, planes, and spheres (`objects.h` and `objects.c`)
+
+### Rays
+
+Rays are represented parametrically and are defined by one point on the ray and a directional vector. Creating an exemplary ray works like this:
+
+```C
+point P = vector_assign(1, 1, 2); // point on the ray
+vector v = vector_assign(0, 3, -1); // ray direction
+
+ray g = ray_assign(P, v);
+```
+
+Calling `ray_print(g, 0)` returns the string `"x = (1, 1, 2) + r (0, 3, -1)"` describing the ray's parametric representation with a real parameter `r`. As always, the second argument in the print routine specifies the number of digits after the decimal point.
+
+### Planes and their representations
+
+Planes may be represented in parametric, normal, and cartesian form. Once a plane is created in one of the forms or from three points, the vectors program automatically creates all other representations as well. You may thus assign a plane like this from three given points located on the plane,
+
+```C
+point A = vector_assign(1, 0, 0);
+point B = vector_assign(0, 1, 0);
+point C = vector_assign(0, 0, 1);
+
+plane E = plane_assign_points(A, B, C);
+```
+
+or you might create the same plane, say, in normal form:
+
+```C
+point P = vector_assign(1, 0, 0); // point on the plane
+vector n = vector_assign(1, 1, 1); // normal vector to the plane
+
+plane E = plane_assign_normal(P, n);
+```
+
+In any case, you can then print the plane in any other representation, e.g. in cartesian form,
+
+```C
+printf("E : %s\n", plane_print_cartesian(E, 0));
+```
+
+yielding `E : 1 x + 1 y + 1 z = 1`.
+
+The functions you may use for assigning and printing planes are declared in `objects.h` and read:
+
+```C
+plane plane_assign_parametric(point origin, vector direction_1, vector direction_2);
+plane plane_assign_normal(point origin, vector normal);
+plane plane_assign_cartesian(double a, double b, double c, double d);
+plane plane_assign_points(point A, point B, point C);
+
+char * plane_print_parametric(plane E, int places);
+char * plane_print_normal(plane E, int places);
+char * plane_print_cartesian(plane E, int places);
+``` 
+
+### Spheres
+
+Spheres are defined by their center and their radius, e.g.,
+
+```C
+point C = vector_assign(1, 2, 1);
+double r = 2.0;
+
+sphere S = sphere_assign(C, r);
+```
+
+and printing the equation of the sphere is done by calling `sphere_print(S, 0)` returning the string `"S : (x-1)^2 + (x-2)^2 + (x-1)^2 = 2^2"`.
+
 ## Visualizing objects
 
 0. For visualizing objects, make sure you have installed one of the two following free and cross platform graphing utilites:
