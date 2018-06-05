@@ -141,7 +141,7 @@ double r = 2.0;
 sphere S = sphere_assign(C, r);
 ```
 
-and printing the equation of the sphere is done by calling `sphere_print(S, 0)` returning the string `"S : (x-1)^2 + (x-2)^2 + (x-1)^2 = 2^2"`.
+and printing the equation of the sphere is done by calling `sphere_print(S, 0)` returning the string `"S : (x-1)^2 + (y-2)^2 + (z-1)^2 = 2^2"`.
 
 ## Visualizing objects
 
