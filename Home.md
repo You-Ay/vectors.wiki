@@ -143,6 +143,67 @@ sphere S = sphere_assign(C, r);
 
 and printing the equation of the sphere is done by calling `sphere_print(S, 0)` returning the string `"S : (x-1)^2 + (y-2)^2 + (z-1)^2 = 2^2"`.
 
+## Calculating intersections
+
+Currently, the vectors program only determines relative positions and intersections of type ray/ray, ray/plane, and ray/sphere. The latter two are required for ray tracing. After having created some objects, say,
+
+```C
+// ray g
+vector u_g = vector_assign(1, 0, 0);
+vector v_g = vector_assign(1, 1, 0);
+ray g = ray_assign(u_g, v_g);
+
+// ray h
+vector u_h = vector_assign(0, 0, 0);
+vector v_h = vector_assign(1, 1, 1);
+ray h = ray_assign(u_h, v_h);
+
+// plane E
+point A = vector_assign(1, 0, 0);
+point B = vector_assign(0, 1, 0);
+point C = vector_assign(0, 0, 1);
+plane E = plane_assign_points(A, B, C);
+
+// sphere S
+point M = vector_assign(2, 0, 0);
+double R = 1;
+sphere S = sphere_assign(M, R);
+```
+
+the relative positions and intersections are obtained by calling the corresponding `intersect_*` routine:
+
+```C
+intersection intersect_ray_ray(const ray *g, const ray *h);
+intersection intersect_ray_plane(const ray *g, const plane *E);
+intersection intersect_ray_sphere(const ray *g, const sphere *S);
+```
+
+Here, the `intersection` data structure stores all intersection details, like the kind of the relative position (parallel / skew / intersecting / ...) as well as the intersection point and the parameter value of the ray g at the intersection. In our example, we may call
+
+```C
+// intersections
+intersection I_gh = intersect_ray_ray(&g, &h);
+intersection I_gE = intersect_ray_plane(&g, &E);
+intersection I_gS = intersect_ray_sphere(&g, &S);
+```
+
+Note that the `intersect_*` routines expect pointers as arguments, why we have to add the `&` operator to pass the object's address. Reading out the intersection details is easiest with the corresponding `intersection_print_*` facility, passing the pointer to the intersection structure and the number of decimal places after the decimal point:
+
+```C
+// print to screen
+intersection_print_ray_ray(&I_gh, 1);
+intersection_print_ray_plane(&I_gE, 1);
+intersection_print_ray_sphere(&I_gS, 1);
+```
+
+This yields a practical print to screen:
+
+```
+Skew, no intersection
+Intersection at (1.0, 0.0, 0.0), ray parameter r = 0.000000
+Two intersections at (1.0, 0.0, 0.0) and (2.0, 1.0, 0.0), ray parameters r = 0.000000, r_2 = 1.000000
+```
+
 ## Visualizing objects
 
 0. For visualizing objects, make sure you have installed one of the two following free and cross platform graphing utilites:
