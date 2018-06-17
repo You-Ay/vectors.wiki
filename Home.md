@@ -268,12 +268,16 @@ Ray tracing is a rendering technique.
 The aim of ray tracing is to visualize objects (in our case: planes and spheres) in a realistic way by simulating the effects of the virtual objects texture on the light rays. 
 
 ## In reality
-Basically, all light sources emit rays of light (travelling photons), which will (or not) intersect with the surface of an object. 
+Basically, all light sources emit rays of light (traveling photons), which will (or not) intersect with the surface of an object. 
 There are _four main interactions_ between rays of light and objects: 
+
 **- Absorption :** The photons are taken up by the matter. When an object is dark compared to others, that means it absorbs the light more.
+
 **- Reflection :** The rays intersects in a certain angle with the perpendicular and then reflects of 
 with the same geometrical angle.
+
 **- Scattering:** Some rays can also be deviated - depending on the material - into any other directions, which is also called diffuse reflection.
+
 **- Refraction:** When the light is passing from one medium to another (for example glass/water to air)
 the light can be deviated from its initial direction.
 
