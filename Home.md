@@ -261,3 +261,30 @@ print_gnuplot("gnuplot.txt", bunch, -6, 6, -6, 6, -2, 4);
 4. The output should look like this for GeoGebra and for Gnuplot respectively:
 ![GeoGebra example](https://github.com/You-Ay/vectors/blob/master/images/geogebra-example.png)
 ![Gnuplot example](https://github.com/You-Ay/vectors/blob/master/images/gnuplot-example.png)
+
+# How a ray tracer works (our objective)
+
+Ray tracing is a rendering technique.
+The aim of ray tracing is to visualize objects (in our case: planes and spheres) in a realistic way by simulating the effects of the virtual objects texture on the light rays. 
+
+## In reality
+Basically, all light sources emit rays of light (travelling photons), which will (or not) intersect with the surface of an object. 
+There are _four main interactions_ between rays of light and objects: 
+**- Absorption :** The photons are taken up by the matter. When an object is dark compared to others, that means it absorbs the light more.
+**- Reflection :** The rays intersects in a certain angle with the perpendicular and then reflects of 
+with the same geometrical angle.
+**- Scattering:** Some rays can also be deviated - depending on the material - into any other directions, which is also called diffuse reflection.
+**- Refraction:** When the light is passing from one medium to another (for example glass/water to air)
+the light can be deviated from its initial direction.
+
+When we place a camera in the environment, the lense will intercept some rays and focus them onto the camera chip (for digital cameras). This creates a similar image to what we can perceive through our eyes. 
+
+## In a ray tracing program
+To optimize the rendering process, as the only rays that are interesting for us are the rays that are intercepted by the camera, a ray tracing program does the same the other way round:
+
+Instead of intercepting rays, the camera shoots rays. Actually, instead of a camera, a 2D image space in front of the object space is used. Each pixel of the image spaces creates a ray which travels to the object scene. The program calculates which rays intersect with a surface and where the intersection points are. Then, the ray processes the rays and creates the new rays which result from the interactions between ray and surface. 
+This permits to sample the lighting conditions of the scene so that precise lighting and shading 
+in the objects space can be computed. The lighting especially depends on the light source(s).
+The more rays are created and processed, the better the resolution of the final image will be. 
+
+That is why setting a computer game to the highest resolution can lead to slowness if the computer isn't performant enough: If the game renders through ray tracing, which is often the case, a higher resolution means that more rays have to be processed, however, if the computer isn't able to do so, it will be obliged to render less images per second to be able to still render in the chosen resolution.
